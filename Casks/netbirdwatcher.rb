@@ -1,0 +1,23 @@
+cask "netbirdwatcher" do
+  version "0.1.1"
+  sha256 "0781416fd9ef92788712f0de4c3f79d8f804ba66d710896c8475e44e578c9b45"
+
+  url "https://github.com/gmezo-ux/netbirdwatcher/releases/download/v#{version}/NetbirdWatcher-#{version}.dmg"
+  name "NetbirdWatcher"
+  desc "Reminds you before your NetBird VPN session expires"
+  homepage "https://github.com/gmezo-ux/netbirdwatcher"
+
+  depends_on macos: ">= :ventura"
+
+  app "NetbirdWatcher.app"
+  binary "#{appdir}/NetbirdWatcher.app/Contents/MacOS/netbirdwatcher"
+
+  uninstall launchctl: "app.netbirdwatcher.agent",
+            quit:      "app.netbirdwatcher"
+
+  zap trash: [
+    "~/Library/Application Support/netbirdwatcher",
+    "~/Library/Caches/netbirdwatcher",
+    "~/Library/LaunchAgents/app.netbirdwatcher.agent.plist",
+  ]
+end
