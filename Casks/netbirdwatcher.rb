@@ -7,7 +7,7 @@ cask "netbirdwatcher" do
   desc "Reminds you before your NetBird VPN session expires"
   homepage "https://github.com/gmezo-ux/netbirdwatcher"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "NetbirdWatcher.app"
   binary "#{appdir}/NetbirdWatcher.app/Contents/MacOS/netbirdwatcher"

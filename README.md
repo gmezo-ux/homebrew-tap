@@ -1,7 +1,9 @@
 # gmezo-ux Homebrew tap
 
 ```sh
-brew install --cask gmezo-ux/tap/netbirdwatcher
+brew tap gmezo-ux/tap
+brew trust gmezo-ux/tap          # Homebrew asks you to trust third-party taps once
+brew install --cask netbirdwatcher
 ```
 
 | Cask | Description |
