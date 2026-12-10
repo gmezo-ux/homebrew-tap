@@ -1,0 +1,25 @@
+name: Update casks
+on:
+  schedule:
+    - cron: '17 */6 * * *'   # every 6 hours
+  workflow_dispatch:          # run now: gh workflow run update-casks.yml -R gmezo-ux/homebrew-tap
+permissions:
+  contents: write
+concurrency: update-casks
+jobs:
+  netbirdwatcher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for a new release
+        id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/update-netbirdwatcher.sh | tee out.txt; grep -o 'updated=.*' out.txt >> "$GITHUB_OUTPUT" || true
+      - name: Commit
+        if: steps.update.outputs.updated != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "netbirdwatcher ${{ steps.update.outputs.updated }}"
+          git push
